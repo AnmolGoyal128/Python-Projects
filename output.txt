@@ -1,0 +1,4 @@
+Hello, World!
+This is a new text file.
+Writing to a file using the with statement.
+Appending a new line to the output file.
