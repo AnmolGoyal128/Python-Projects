@@ -81,3 +81,46 @@ with open("lines.txt", 'r') as file:
 f = open('lines.txt', 'r')
 for line in f:
     print(line)
+f.close()
+
+f = open('lines.txt', 'r')
+for line in f:
+    print(len(line)) # Print the length of each line
+f.close()
+
+f = open("lines.txt", "r")
+for line in f:
+    if line[-1] == '\n':
+        print("Last character is a newline character.")
+    else:
+        print("Last character is not a newline character.")
+f.close()
+
+#write a function read_line that accepts the text file named filemane and a positive inetgger as a srgument
+ 
+def read_line(filename, n):
+
+    with open(filename, 'r') as file:
+        line = file.readline(n)
+        line_no = 1
+        while line != '':
+            if (n == line_no):
+                return line
+            line = file.readline(n)
+            line_no += 1
+    return None
+
+def get_max_line(filename):
+    f = open(filename, 'r')
+    line = f.readline()
+    num = int(line.strip())
+    max= 0
+    count = 1
+    while line != '':
+        if (count == num):
+            return max
+        line = f.readline()
+        count += 1
+        if (len(line) > max):
+            max = len(line)
+
