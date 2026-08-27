@@ -98,6 +98,11 @@ f.close()
 
 #write a function read_line that accepts the text file named filemane and a positive inetgger as a srgument
  
+f = open("filename.txt", "w")
+f.write("This is the first line.\n")
+f.write("This is the second line.\n")
+f.write("This is the third line.\n")
+f.close()
 def read_line(filename, n):
 
     with open(filename, 'r') as file:
@@ -116,11 +121,14 @@ def get_max_line(filename):
     num = int(line.strip())
     max= 0
     count = 1
+    line_no = 0
     while line != '':
-        if (count == num):
-            return max
-        line = f.readline()
+        if (num > count):
+            max = num
+            line_no = count
+        line = f.readline().strip()
+        if line.isdigit():
+            num = int(line)
         count += 1
-        if (len(line) > max):
-            max = len(line)
+    return line_no, max
 
